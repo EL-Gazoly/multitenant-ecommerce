@@ -14,7 +14,11 @@ export const generateAuthCookie =
       httpOnly: true,
       path: "/",
       maxAge: 60 * 60 * 24 * 30,
-      ...(process.env.NODE_ENV !== "development" && { sameSite: "none", secure: true, domain: rootDomain } ),
+      // Host-only cookie when stores live on paths; shared across subdomains otherwise.
+      ...(process.env.NODE_ENV !== "development" &&
+        (process.env.NEXT_PUBLIC_SUBDOMAIN_ROUTING_ENABLED === "true"
+          ? { sameSite: "lax", secure: true }
+          : { sameSite: "none", secure: true, domain: rootDomain })),
     });
     return cookies;
   };

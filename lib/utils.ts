@@ -5,9 +5,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 export function generateTenantUrl(slug: string) {
-  const isDevelopment = process.env.NODE_ENV === "development";
-  const issubdomainRoutingEnabled = process.env.NEXT_PUBLIC_SUBDOMAIN_ROUTING_ENABLED === "true";
-  if (isDevelopment && issubdomainRoutingEnabled) {
+  // Despite the name, "true" means path-based stores (/tenants/<slug>). Use it
+  // anywhere wildcard subdomains aren't available (localhost, *.vercel.app).
+  const usePathRouting = process.env.NEXT_PUBLIC_SUBDOMAIN_ROUTING_ENABLED === "true";
+  if (usePathRouting) {
     return `${process.env.NEXT_PUBLIC_APP_URL}/tenants/${slug}`;
   }
   let protocol = "https";
