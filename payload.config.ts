@@ -6,6 +6,8 @@ import path from "path";
 import { buildConfig, Config } from "payload";
 import { fileURLToPath } from "url";
 import sharp from "sharp";
+import { attachDatabasePool } from "@vercel/functions";
+import { getDatabaseUrl } from "./lib/postgres";
 
 import { Users } from "./collections/Users";
 import { Media } from "./collections/Media";
@@ -47,9 +49,26 @@ export default buildConfig({
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URI || "" },
+    pool: {
+      connectionString: getDatabaseUrl(),
+      max: 10,
+      idleTimeoutMillis: 20_000,
+      connectionTimeoutMillis: 10_000,
+    },
+    // UUID ids stay strings, matching the existing app types from MongoDB.
+    idType: "uuid",
+    push: false,
+    disableCreateDatabase: true,
+    migrationDir: path.resolve(dirname, "migrations"),
   }),
   sharp,
+  onInit: async (payload) => {
+    const pool = payload.db.pool;
+    pool.on("error", (error: Error) => {
+      payload.logger.error(`Postgres pool error: ${error.message}`);
+    });
+    attachDatabasePool(pool);
+  },
   plugins: [
     payloadCloudPlugin(),
     // storage-adapter-placeholder

@@ -115,14 +115,9 @@ export const productsRouter = createTRPCRouter({
           not_equals: true,
         },
       };
-      let sort: Sort = "-createdAt";
-      if (input.sort === "trending") {
-        sort = "name";
-      } else if (input.sort === "hot_and_new") {
-        sort = "-createdAt";
-      } else if (input.sort === "curated") {
-        sort = "+createdAt";
-      }
+      // hot_and_new is newest first. curated (best rated) and trending (most
+      // purchased recently) are ranked from reviews / orders further below.
+      const sort: Sort = "-createdAt";
       if (input.minPrice && input.maxPrice) {
         where.price = {
           greater_than_equal: input.minPrice,
@@ -192,17 +187,105 @@ export const productsRouter = createTRPCRouter({
           in: input.tags,
         };
       }
-      const products = await ctx.db.find({
-        collection: "products",
-        depth: 2, // to get the tenant and the image
-        where,
-        sort,
-        page: input.cursor,
-        limit: input.limit,
-        select: {
-          content: false,
+      const rankBy = input.sort === "curated" || input.sort === "trending";
+      let products;
+      if (!rankBy) {
+        products = await ctx.db.find({
+          collection: "products",
+          depth: 2, // to get the tenant and the image
+          where,
+          sort,
+          page: input.cursor,
+          limit: input.limit,
+          select: {
+            content: false,
+          },
+        });
+      } else {
+        const matching = await ctx.db.find({
+          collection: "products",
+          where,
+          pagination: false,
+          depth: 0,
+          sort: "-createdAt",
+          select: { name: true },
+        });
+        const ids = matching.docs.map((doc) => doc.id);
+        const score = new Map<string, number>();
+        const tieBreak = new Map<string, number>();
+        if (ids.length > 0 && input.sort === "curated") {
+          const reviews = await ctx.db.find({
+            collection: "reviews",
+            where: { product: { in: ids } },
+            pagination: false,
+            depth: 0,
+            select: { product: true, rating: true },
+          });
+          const totals = new Map<string, { sum: number; count: number }>();
+          for (const review of reviews.docs) {
+            const key = String(review.product);
+            const t = totals.get(key) ?? { sum: 0, count: 0 };
+            t.sum += review.rating;
+            t.count += 1;
+            totals.set(key, t);
+          }
+          // Average rating damped towards 3 so one 5-star review doesn't beat many 4.8s.
+          for (const [key, t] of totals) {
+            score.set(key, (t.sum + 3 * 2) / (t.count + 2));
+            tieBreak.set(key, t.count);
+          }
+        } else if (ids.length > 0) {
+          const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+          const orders = await ctx.db.find({
+            collection: "orders",
+            where: {
+              products: { in: ids },
+              createdAt: { greater_than_equal: since.toISOString() },
+            },
+            pagination: false,
+            depth: 0,
+            select: { products: true },
+          });
+          for (const order of orders.docs) {
+            const key = String(order.products);
+            score.set(key, (score.get(key) ?? 0) + 1);
+          }
         }
-      });
+        // Stable: ids are already newest first, so ties keep newest first.
+        const ranked = [...ids].sort(
+          (a, b) =>
+            (score.get(b) ?? 0) - (score.get(a) ?? 0) ||
+            (tieBreak.get(b) ?? 0) - (tieBreak.get(a) ?? 0)
+        );
+        const totalDocs = ranked.length;
+        const totalPages = Math.max(1, Math.ceil(totalDocs / input.limit));
+        const pageIds = ranked.slice(
+          (input.cursor - 1) * input.limit,
+          input.cursor * input.limit
+        );
+        const pageDocs = pageIds.length
+          ? await ctx.db.find({
+              collection: "products",
+              depth: 2,
+              where: { id: { in: pageIds } },
+              pagination: false,
+              select: { content: false },
+            })
+          : { docs: [] };
+        const byId = new Map(pageDocs.docs.map((doc) => [doc.id, doc]));
+        products = {
+          docs: pageIds.flatMap((id) => byId.get(id) ?? []),
+          totalDocs,
+          limit: input.limit,
+          totalPages,
+          page: input.cursor,
+          pagingCounter: (input.cursor - 1) * input.limit + 1,
+          hasPrevPage: input.cursor > 1,
+          hasNextPage: input.cursor < totalPages,
+          prevPage: input.cursor > 1 ? input.cursor - 1 : null,
+          nextPage: input.cursor < totalPages ? input.cursor + 1 : null,
+        };
+      }
       const dataWithSummarizedReviews = await Promise.all(products.docs.map(async (product) => {
         const reviews = await ctx.db.find({
           collection: "reviews",

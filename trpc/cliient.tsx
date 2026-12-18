@@ -22,10 +22,13 @@ function getQueryClient() {
   if (!browserQueryClient) browserQueryClient = makeQueryClient();
   return browserQueryClient;
 }
-function getUrl() {
+function getUrl(serverUrl?: string) {
   // On the client, use relative URL
   if (typeof window !== "undefined") {
     return "/api/trpc";
+  }
+  if (serverUrl) {
+    return serverUrl;
   }
   // On the server, construct absolute URL from environment or use localhost
   const base =
@@ -38,6 +41,7 @@ function getUrl() {
 export function TRPCReactProvider(
   props: Readonly<{
     children: React.ReactNode;
+    url?: string;
   }>
 ) {
   // NOTE: Avoid useState when initializing the query client if you don't
@@ -50,7 +54,7 @@ export function TRPCReactProvider(
       links: [
         httpBatchLink({
           transformer: superjson,
-          url: getUrl(),
+          url: getUrl(props.url),
         }),
       ],
     })

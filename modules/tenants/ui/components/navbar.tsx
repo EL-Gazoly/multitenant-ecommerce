@@ -7,6 +7,7 @@ import { generateTenantUrl } from "@/lib/utils";
 import dynamic from "next/dynamic";
 import { Button } from "@/components/ui/button";
 import { ShoppingCartIcon } from "lucide-react";
+import { ProductSearch } from "@/modules/products/ui/components/product-search";
 const CheckoutButton = dynamic(
   () =>
     import("@/modules/checkout/ui/components/checkout-button").then(
@@ -49,6 +50,9 @@ export const Navbar = ({ slug }: NavbarProps) => {
           )}
           <p className=" text-xl">{tenant.name}</p>
         </Link>
+        <div className="hidden sm:flex flex-1 justify-center px-4">
+          <ProductSearch />
+        </div>
         <CheckoutButton tenantSlug={slug} />
       </div>
     </nav>
