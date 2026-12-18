@@ -1,18 +1,11 @@
 "use client";
 import { Input } from "@/components/ui/input";
 import { SearchIcon } from "lucide-react";
-import { useEffect, useState } from "react";
-import { useProductFilter } from "../../hooks/use-product-filter";
+import { useSearchInput } from "../../hooks/use-search-input";
 
 /** Search box bound to the `search` URL param, debounced. */
 export const ProductSearch = () => {
-  const [filters, setFilters] = useProductFilter();
-  const [value, setValue] = useState(filters.search);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setFilters({ search: value.trim() }), 400);
-    return () => clearTimeout(timeout);
-  }, [value, setFilters]);
+  const [value, setValue] = useSearchInput();
 
   return (
     <div className="relative w-full max-w-sm">

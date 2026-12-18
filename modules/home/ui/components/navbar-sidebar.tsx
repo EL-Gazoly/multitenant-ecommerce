@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/sheet";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
+import { LogoutButton } from "@/modules/auth/ui/components/logout-button";
 import { useQuery } from "@tanstack/react-query";
 import { useTRPC } from "@/trpc/cliient";
 interface NavbarItemProps {
@@ -47,7 +48,7 @@ export const NavbarSidebar = ({
             {session.data?.user ? (
               <>
                 <Link href={"/admin"}>Dashboard</Link>
-                <Link href={"/sign-out"}>Log out</Link>
+                <LogoutButton variant="ghost" className="w-full justify-start h-auto rounded-none p-4 text-base font-medium border-transparent hover:bg-black hover:text-white" />
               </>
             ) : (
               <>

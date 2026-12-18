@@ -57,7 +57,7 @@ export const CategoriesSidebar = ({
         if (category.slug === "all") {
           router.push("/");
         } else {
-          router.push(`/categories/${category.slug}`);
+          router.push(`/${category.slug}`);
         }
       }
       handleOpenChange(false);

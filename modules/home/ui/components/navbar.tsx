@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NavbarSidebar } from "./navbar-sidebar";
+import { LogoutButton } from "@/modules/auth/ui/components/logout-button";
 import { MenuIcon } from "lucide-react";
 import { useTRPC } from "@/trpc/cliient";
 import { useQuery } from "@tanstack/react-query";
@@ -36,6 +37,10 @@ const navbarItems = [
   {
     href: "/",
     children: "Home",
+  },
+  {
+    href: "/guide",
+    children: "How it works",
   },
   {
     href: "/about",
@@ -80,6 +85,7 @@ export const Navbar = () => {
       </div>
       {session.data?.user ? (
         <div className=" hidden lg:flex">
+          <LogoutButton className="border-l border-t-0 border-b-0 border-r-0 px-8 h-full rounded-none bg-white hover:bg-pink-400 transition-colors text-lg" />
           <Button
             asChild
             variant={"secondary"}

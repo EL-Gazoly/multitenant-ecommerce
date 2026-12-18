@@ -45,7 +45,7 @@ export const BreadcrumbNavigation = ({
         ) : (
           <BreadcrumbItem>
             <BreadcrumbPage className="text-xl font-medium ">
-              {activeSubCategoryName}
+              {activeCategoryName}
             </BreadcrumbPage>
           </BreadcrumbItem>
         )}

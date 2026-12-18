@@ -55,7 +55,7 @@ export const CategoryDropdown = ({
         )}
         asChild
       >
-        <Link href={category.slug === "all" ? "" : `/${category.slug}`}>
+        <Link href={category.slug === "all" ? "/" : `/${category.slug}`}>
           {category.name}
         </Link>
       </Button>
