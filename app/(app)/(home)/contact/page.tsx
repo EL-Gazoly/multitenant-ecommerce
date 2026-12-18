@@ -1,6 +1,10 @@
 import { Card, CardGrid, PageShell } from "@/modules/home/ui/components/page-shell";
 
-export const metadata = { title: "Contact | funroad" };
+export const metadata = {
+  title: "Contact",
+  description: "Get help with your store, an order or a payout from the funroad team.",
+  alternates: { canonical: "/contact" },
+};
 
 const Contact = () => (
   <PageShell

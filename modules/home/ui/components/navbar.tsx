@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Poppins } from "next/font/google";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { NavbarSidebar } from "./navbar-sidebar";
@@ -66,7 +67,8 @@ export const Navbar = () => {
   const session = useQuery(trpc.auth.session.queryOptions());
   return (
     <nav className="sticky top-0 z-40 h-20 px-4 lg:px-0 flex border-b justify-between bg-white font-medium">
-      <Link href={"/"} className="pl-6 flex items-center">
+      <Link href={"/"} className="pl-6 flex items-center gap-2" aria-label="funroad home">
+        <Image src="/logo.svg" alt="" width={40} height={40} unoptimized priority />
         <span className={cn(" text-5xl font-bold", poppins.className)}>
           funroad
         </span>

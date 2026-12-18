@@ -1,6 +1,10 @@
 import { Card, CardGrid, CtaButton, PageShell } from "@/modules/home/ui/components/page-shell";
 
-export const metadata = { title: "About | funroad" };
+export const metadata = {
+  title: "About",
+  description: "Why funroad exists: a marketplace where creators run their own storefront and sell digital products.",
+  alternates: { canonical: "/about" },
+};
 
 const About = () => (
   <PageShell

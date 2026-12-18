@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
+import { siteName, siteUrl } from "@/lib/seo";
 import { TRPCReactProvider } from "@/trpc/cliient";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -11,9 +12,17 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
+const description =
+  "funroad is a marketplace for digital goods. Buy templates, guides and tools from independent creators, or open your own store in minutes.";
+
 export const metadata: Metadata = {
-  title: "Multi-tenant Ecommerce",
-  description: "Multi-tenant ecommerce application",
+  metadataBase: new URL(siteUrl),
+  title: { default: "funroad | Digital goods from independent creators", template: "%s | funroad" },
+  description,
+  applicationName: siteName,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName, title: "funroad | Digital goods from independent creators", description, locale: "en_US" },
+  twitter: { card: "summary_large_image", title: "funroad | Digital goods from independent creators", description },
 };
 
 export default async function RootLayout({

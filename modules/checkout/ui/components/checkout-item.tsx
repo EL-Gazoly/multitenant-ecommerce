@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { coverUrl } from "@/lib/cover";
 import Link from "next/link";
 import { cn, formatCurrency } from "@/lib/utils";
 interface CheckoutItemProps {
@@ -33,7 +34,7 @@ export const CheckoutItem = ({
       <div className="overflow-hidden border-r">
         <div className="relative aspect-square h-full">
           <Image
-            src={imageUrl || "/placeholder.png"}
+            src={imageUrl || coverUrl(name)}
             alt={name}
             fill
             className="object-cover"

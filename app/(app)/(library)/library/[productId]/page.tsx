@@ -2,6 +2,9 @@ import { ProductView, ProductViewSkeleton } from "@/modules/library/ui/view/prod
 import { getQueryClient, trpc } from "@/trpc/server";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { Suspense } from "react";
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
+export const metadata: Metadata = { title: "Your library", robots: noIndex };
 interface ProductPageProps {
   params: Promise<{
     productId: string;

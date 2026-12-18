@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Card, CardGrid, CtaButton, PageShell } from "@/modules/home/ui/components/page-shell";
 
-export const metadata = { title: "How it works | funroad" };
+export const metadata = {
+  title: "How it works",
+  description: "Demo logins, how to buy with a Stripe test card, and how to open your own store on its own subdomain.",
+  alternates: { canonical: "/guide" },
+};
 
 const rootDomain = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "funroad-demo.site";
 

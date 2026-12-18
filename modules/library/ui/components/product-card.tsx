@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { coverUrl } from "@/lib/cover";
 import Image from "next/image";
 import { Media } from "@/payload-types";
 import { StarIcon } from "lucide-react";
@@ -25,7 +26,7 @@ export const ProductCard = ({
       <div className=" border rounded-md bg-white overflow-hidden h-full flex flex-col hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-shadow">
         <div className=" relative aspect-square">
           <Image
-            src={imageUrl || "/placeholder.png"}
+            src={imageUrl || coverUrl(name, tenantSlug)}
             alt={name}
             fill
             className=" object-cover"

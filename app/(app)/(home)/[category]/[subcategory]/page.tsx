@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getCategorySeo } from "@/lib/seo";
 import { ProductListView } from "@/modules/products/ui/views/product-list-view";
 import { getQueryClient, trpc } from "@/trpc/server";
 import { HydrationBoundary } from "@tanstack/react-query";
@@ -14,6 +16,17 @@ interface SubCategoryPageProps {
   searchParams: Promise<SearchParams>;
 }
 export const dynamic = 'force-dynamic'
+export async function generateMetadata({ params }: { params: Promise<{ category: string; subcategory: string }> }): Promise<Metadata> {
+  const { category, subcategory } = (await params) as { category: string; subcategory?: string };
+  const doc = await getCategorySeo(subcategory ?? category);
+  const name = doc?.name ?? category;
+  return {
+    title: `${name} products`,
+    description: `Browse ${name} digital products from independent creators on funroad.`,
+    alternates: { canonical: `/${category}/${subcategory}` },
+  };
+}
+
 export default async function SubCategoryPage({
   params,
   searchParams,

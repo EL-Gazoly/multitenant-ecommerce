@@ -1,6 +1,10 @@
 import { Card, CardGrid, CtaButton, PageShell } from "@/modules/home/ui/components/page-shell";
 
-export const metadata = { title: "Pricing | funroad" };
+export const metadata = {
+  title: "Pricing",
+  description: "No monthly fees. funroad takes a 10% platform fee on each sale, and you keep the rest.",
+  alternates: { canonical: "/pricing" },
+};
 
 const Pricing = () => (
   <PageShell

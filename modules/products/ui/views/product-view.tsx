@@ -1,6 +1,7 @@
 "use client";
 import { StarRating } from "@/components/star-rating";
 import { generateTenantUrl, formatCurrency } from "@/lib/utils";
+import { coverUrl } from "@/lib/cover";
 import { useTRPC } from "@/trpc/cliient";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import Image from "next/image";
@@ -49,7 +50,8 @@ export const ProductView = ({ productId, tenantSlug }: ProductViewProps) => {
       <div className=" border rounded-sm bg-white overflow-hidden">
         <div className=" relative aspect-[3.9] border-b">
           <Image
-            src={product?.image?.url || "/placeholder.png"}
+            src={product?.image?.url || `${coverUrl(product?.name || "", product?.tenant?.slug)}&w=1600&h=410`}
+            unoptimized={!product?.image?.url}
             alt={product?.name || ""}
             fill
             className=" object-cover"
