@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
-    "@payloadcms/db-mongodb": "^3.73.0",
+    "@neon/config": "^1.16.0",
+    "@neon/env": "^2.1.27",
+    "@payloadcms/db-postgres": "3.73.0",
     "@payloadcms/next": "^3.73.0",
     "@payloadcms/payload-cloud": "^3.73.0",
     "@payloadcms/plugin-multi-tenant": "^3.73.0",
@@ -64,6 +66,7 @@
     "next-themes": "^0.4.6",
     "nuqs": "2.4.1",
     "payload": "^3.73.0",
+    "pg": "^8.23.1",
     "react": "19.2.3",
     "react-day-picker": "^9.13.0",
     "react-dom": "19.2.3",
@@ -82,6 +85,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
