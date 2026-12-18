@@ -19,6 +19,11 @@ export const params = {
       clearOnDefault: true,
     })
     .withDefault(""),
+  search: parseAsString
+    .withOptions({
+      clearOnDefault: true,
+    })
+    .withDefault(""),
   tags: parseAsArrayOf(parseAsString)
     .withOptions({
       clearOnDefault: true,

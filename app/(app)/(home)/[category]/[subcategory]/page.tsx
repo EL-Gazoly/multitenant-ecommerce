@@ -27,6 +27,7 @@ export default async function SubCategoryPage({
       minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
       maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
       tags: filters.tags,
+      search: filters.search || undefined,
       sort: filters.sort,
       limit: DEFAULT_LIMIT,
     })

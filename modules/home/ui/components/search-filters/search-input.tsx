@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { useTRPC } from "@/trpc/cliient";
 import Link from "next/link";
+import { useProductFilter } from "@/modules/products/hooks/use-product-filter";
 interface SearchInputProps {
   disabled?: boolean;
   categories: CategoriesGetManyOutput;
@@ -18,6 +19,16 @@ export const SearchInput = ({ disabled, categories }: SearchInputProps) => {
   const [hasMounted, setHasMounted] = useState(false);
   const trpc = useTRPC();
   const session = useQuery(trpc.auth.session.queryOptions());
+  const [filters, setFilters] = useProductFilter();
+  const [searchValue, setSearchValue] = useState(filters.search);
+
+  // Debounce typing so we only update the URL (and refetch) once the user pauses.
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setFilters({ search: searchValue.trim() });
+    }, 400);
+    return () => clearTimeout(timeout);
+  }, [searchValue, setFilters]);
 
   useEffect(() => {
     Promise.resolve().then(() => setHasMounted(true));
@@ -35,6 +46,8 @@ export const SearchInput = ({ disabled, categories }: SearchInputProps) => {
         <Input
           disabled={disabled}
           placeholder="Search Products"
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
           className=" pl-8"
         />
       </div>

@@ -19,6 +19,7 @@ const TenantPage = async ({ searchParams, params }: TenantPageProps) => {
       minPrice: filters.minPrice ? Number(filters.minPrice) : undefined,
       maxPrice: filters.maxPrice ? Number(filters.maxPrice) : undefined,
       tags: filters.tags,
+      search: filters.search || undefined,
       sort: filters.sort,
       tenantSlug: slug,
       limit: DEFAULT_LIMIT,

@@ -34,6 +34,7 @@ export const ProductList = ({
         sort: filters.sort,
         limit: DEFAULT_LIMIT,
         tenantSlug,
+        search: filters.search || undefined,
       },
       {
         getNextPageParam: (lastPage) => {
