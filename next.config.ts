@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 
 const nextConfig: NextConfig = {
   images: {
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
     // Local images with a query string (generated covers) must be allow-listed.
     localPatterns: [
       { pathname: "/api/cover" },

@@ -1,4 +1,4 @@
-// storage-adapter-import-placeholder
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { payloadCloudPlugin } from "@payloadcms/payload-cloud";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
@@ -71,7 +71,12 @@ export default buildConfig({
   },
   plugins: [
     payloadCloudPlugin(),
-    // storage-adapter-placeholder
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: { disablePayloadAccessControl: true } },
+      // Media is public, so serve straight from Blob instead of proxying through the app.
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+    }),
     multiTenantPlugin<Config>({
       collections: {
         products: {},
