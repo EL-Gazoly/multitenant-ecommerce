@@ -12,6 +12,7 @@
     "db:fresh": "payload migrate:fresh",
     "db:seed": "bun run seed.ts",
     "db:seed:demo": "bun run seed-demo.ts",
+    "db:seed:images": "bun run seed-images.ts",
     "stripe:webhook:dev": "stripe listen --forward-to localhost:3000/api/stripe/webhooks --forward-connect-to localhost:3000/api/stripe/webhooks"
   },
   "dependencies": {
