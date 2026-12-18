@@ -138,9 +138,17 @@ const categories = [
 ];
 const payload = await getPayload({ config: configPromise });
 const seed = async () => {
-  const adminAccount = await stripe.accounts.create({})
-  if(!adminAccount.id) {
-    throw new Error("Failed to create admin account");
+  // The Stripe account is only needed for selling. Skip it when no key is set
+  // so the catalog and admin user can still be seeded.
+  let stripeAccountId: string | undefined;
+  if (process.env.STRIPE_SECRET_KEY) {
+    const adminAccount = await stripe.accounts.create({});
+    if (!adminAccount.id) {
+      throw new Error("Failed to create admin account");
+    }
+    stripeAccountId = adminAccount.id;
+  } else {
+    console.warn("STRIPE_SECRET_KEY not set: seeding without a Stripe account.");
   }
 
   const adminTenant = await payload.create({
@@ -148,7 +156,7 @@ const seed = async () => {
     data: {
       name: "Admin",
       slug: "admin",
-      "stripeAccountId": adminAccount.id,
+      stripeAccountId,
     }
   })
   await payload.create({
@@ -156,7 +164,7 @@ const seed = async () => {
     data: {
       username: "admin",
       email: "admin@demo.com",
-      password: "demo",
+      password: process.env.SEED_ADMIN_PASSWORD || "demo",
       roles: ["super-admin"],
       tenants: [
         {
