@@ -46,11 +46,14 @@ export async function POST(request: Request) {
           if (!user) {
             throw new Error("User not found");
           }
+          // Checkout runs on the seller's connected account (direct charge), so
+          // the session has to be read from that account, not the platform.
           const expandedSession = await stripe.checkout.sessions.retrieve(
             data.id,
             {
               expand: ["line_items.data.price.product"],
-            }
+            },
+            event.account ? { stripeAccount: event.account } : undefined
           );
           if (
             !expandedSession.line_items?.data ||

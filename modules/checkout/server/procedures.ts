@@ -108,7 +108,7 @@ export const checkoutRouter = createTRPCRouter({
       const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] =
         products.docs.map((product) => ({
           price_data: {
-            unit_amount: product.price * 100, // stripe expects the price in cents
+            unit_amount: Math.round(product.price * 100), // stripe expects the price in cents
             currency: "usd",
             product_data: {
               name: product.name,
@@ -123,7 +123,7 @@ export const checkoutRouter = createTRPCRouter({
           },
           quantity: 1,
         }));
-        const totalAmount = products.docs.reduce((acc, item) => acc + item.price * 100, 0);
+        const totalAmount = products.docs.reduce((acc, item) => acc + Math.round(item.price * 100), 0);
         const platformFeeAmount = Math.round(totalAmount * (PLATFORM_FEE_PERCENT / 100));
         const domain = generateTenantUrl(tenantSlug);
       const checkout = await stripe.checkout.sessions.create({

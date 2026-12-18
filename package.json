@@ -11,7 +11,8 @@
     "generate": "payload generate:types",
     "db:fresh": "payload migrate:fresh",
     "db:seed": "bun run seed.ts",
-    "stripe:webhook:dev": "stripe listen --forward-to localhost:3000/api/stripe/webhooks"
+    "db:seed:demo": "bun run seed-demo.ts",
+    "stripe:webhook:dev": "stripe listen --forward-to localhost:3000/api/stripe/webhooks --forward-connect-to localhost:3000/api/stripe/webhooks"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",

@@ -19,7 +19,7 @@ Create `.env` with:
 | `NEXT_PUBLIC_APP_URL` | App URL (e.g. `http://localhost:3000`) |
 | `NEXT_PUBLIC_API_URL` | Public API base URL |
 | `NEXT_PUBLIC_ROOT_DOMAIN` | Root domain for tenant subdomains |
-| `NEXT_PUBLIC_SUBDOMAIN_ROUTING_ENABLED` | `true` to route tenants by subdomain |
+| `NEXT_PUBLIC_SUBDOMAIN_ROUTING_ENABLED` | In development, `true` serves stores at `/tenants/<slug>` (use this on localhost). In production, stores use `<slug>.<root domain>` |
 | `STRIPE_SECRET_KEY` | Stripe API key |
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
 
