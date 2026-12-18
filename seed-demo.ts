@@ -11,6 +11,7 @@
 import configPromise from "@payload-config";
 import { getPayload } from "payload";
 import Stripe from "stripe";
+import { stores } from "./seed-data";
 
 const key = process.env.STRIPE_SECRET_KEY ?? "";
 if (!key.startsWith("sk_test_")) {
@@ -20,42 +21,6 @@ if (!key.startsWith("sk_test_")) {
 }
 const stripe = new Stripe(key, { typescript: true });
 const password = process.env.SEED_DEMO_PASSWORD || "demo1234";
-
-const stores = [
-  {
-    name: "Pixel Press",
-    slug: "pixelpress",
-    color: "#FF90E8",
-    email: "pixelpress@demo.com",
-    products: [
-      { name: "Retro UI Kit", price: 29, category: "design", tags: ["design", "templates"], blurb: "120 chunky, hard-shadow components for Figma." },
-      { name: "Icon Pack: 8-bit Office", price: 12, category: "design", tags: ["design", "icons"], blurb: "400 pixel-art icons in SVG and PNG." },
-      { name: "Poster Template Bundle", price: 19, category: "design", tags: ["design", "templates"], blurb: "Ten print-ready poster layouts." },
-    ],
-  },
-  {
-    name: "Code Cassette",
-    slug: "codecassette",
-    color: "#FFC900",
-    email: "codecassette@demo.com",
-    products: [
-      { name: "Next.js SaaS Starter Guide", price: 49, category: "software-development", tags: ["coding", "guides"], blurb: "A step-by-step guide to shipping a SaaS on Next.js." },
-      { name: "TypeScript Cheatsheet Pack", price: 9, category: "software-development", tags: ["coding", "guides"], blurb: "Printable cheatsheets for everyday TypeScript." },
-      { name: "Tailwind Snippets Library", price: 15, category: "software-development", tags: ["coding", "templates"], blurb: "300 copy-paste Tailwind CSS snippets." },
-    ],
-  },
-  {
-    name: "Lo-Fi Lab",
-    slug: "lofilab",
-    color: "#90A8FF",
-    email: "lofilab@demo.com",
-    products: [
-      { name: "Lo-Fi Beats Sample Pack", price: 25, category: "music-sound-design", tags: ["music", "samples"], blurb: "200 dusty drums and tape-warm loops." },
-      { name: "Synthwave Preset Bank", price: 18, category: "music-sound-design", tags: ["music", "presets"], blurb: "64 synth presets for the neon-soaked sound." },
-      { name: "Home Studio Setup Guide", price: 5, category: "music-sound-design", tags: ["music", "guides"], blurb: "Build a quiet, great-sounding studio on a budget." },
-    ],
-  },
-];
 
 const lexical = (text: string) => ({
   root: {
@@ -129,29 +94,37 @@ async function categoryId(slug: string) {
 }
 
 for (const store of stores) {
-  const existing = await payload.find({ collection: "tenants", where: { slug: { equals: store.slug } }, limit: 1 });
-  if (existing.docs.length) {
-    console.log(`- ${store.slug} exists, skipping`);
-    continue;
+  let tenant = (await payload.find({ collection: "tenants", where: { slug: { equals: store.slug } }, limit: 1 })).docs[0];
+  if (!tenant) {
+    console.log(`+ ${store.name}`);
+    const stripeAccountId = await createSellerAccount(store.email);
+    tenant = await payload.create({
+      collection: "tenants",
+      data: { name: store.name, slug: store.slug, stripeAccountId, stripeDetailsSubmitted: true },
+    });
+    await payload.create({
+      collection: "users",
+      data: { username: store.slug, email: store.email, password, roles: ["user"], tenants: [{ tenant: tenant.id }] },
+    });
   }
-  console.log(`+ ${store.name}`);
-  const stripeAccountId = await createSellerAccount(store.email);
-  const tenant = await payload.create({
-    collection: "tenants",
-    data: { name: store.name, slug: store.slug, stripeAccountId, stripeDetailsSubmitted: true },
-  });
-  await payload.create({
-    collection: "users",
-    data: {
-      username: store.slug,
-      email: store.email,
-      password,
-      roles: ["user"],
-      tenants: [{ tenant: tenant.id }],
-    },
-  });
   for (const product of store.products) {
     const category = await categoryId(product.category);
+    const existing = (
+      await payload.find({
+        collection: "products",
+        where: { and: [{ name: { equals: product.name } }, { tenant: { equals: tenant.id } }] },
+        limit: 1,
+        depth: 0,
+      })
+    ).docs[0];
+    if (existing) {
+      // Repair products seeded before their category slug existed.
+      if (category && !existing.category?.length) {
+        await payload.update({ collection: "products", id: existing.id, data: { category: [category] } });
+        console.log(`~ ${product.name}: category set`);
+      }
+      continue;
+    }
     await payload.create({
       collection: "products",
       data: {
@@ -165,6 +138,7 @@ for (const store of stores) {
         tenant: tenant.id,
       },
     });
+    console.log(`+ ${product.name}`);
   }
 }
 

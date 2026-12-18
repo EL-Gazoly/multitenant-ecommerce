@@ -14,6 +14,8 @@ const logins = [
   { role: "Seller: Pixel Press", email: "pixelpress@demo.com", note: "Design assets" },
   { role: "Seller: Code Cassette", email: "codecassette@demo.com", note: "Developer guides" },
   { role: "Seller: Lo-Fi Lab", email: "lofilab@demo.com", note: "Music samples" },
+  { role: "Seller: Fit Forge", email: "fitforge@demo.com", note: "Workout and wellness plans" },
+  { role: "Seller: Lens Lab", email: "lenslab@demo.com", note: "Photography presets and guides" },
 ];
 
 const Code = ({ children }: { children: React.ReactNode }) => (

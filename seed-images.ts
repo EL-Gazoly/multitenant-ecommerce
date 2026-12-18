@@ -6,22 +6,13 @@
  */
 import configPromise from "@payload-config";
 import { getPayload } from "payload";
+import { stores } from "./seed-data";
 
 const key = process.env.UNSPLASH_ACCESS_KEY;
 if (!key) throw new Error("UNSPLASH_ACCESS_KEY is not set");
 const headers = { Authorization: `Client-ID ${key}` };
 
-const queries: Record<string, string> = {
-  "Retro UI Kit": "retro computer interface",
-  "Icon Pack: 8-bit Office": "retro video game",
-  "Poster Template Bundle": "poster design",
-  "Next.js SaaS Starter Guide": "laptop coding",
-  "TypeScript Cheatsheet Pack": "programming code screen",
-  "Tailwind Snippets Library": "web design layout",
-  "Lo-Fi Beats Sample Pack": "vinyl record turntable",
-  "Synthwave Preset Bank": "synthesizer keyboard neon",
-  "Home Studio Setup Guide": "home recording studio microphone",
-};
+const queries = Object.fromEntries(stores.flatMap((s) => s.products.map((p) => [p.name, p.photo])));
 
 const payload = await getPayload({ config: configPromise });
 const products = await payload.find({ collection: "products", pagination: false, depth: 0, limit: 200 });
@@ -30,10 +21,16 @@ const used = new Set<string>();
 for (const product of products.docs) {
   const query = queries[product.name];
   if (!query || product.image) continue;
-  const search = await fetch(
+  const response = await fetch(
     `https://api.unsplash.com/search/photos?query=${encodeURIComponent(query)}&per_page=10&orientation=squarish&content_filter=high`,
     { headers }
-  ).then((r) => r.json());
+  );
+  if (!response.ok) {
+    // Demo keys allow about 50 requests per hour; re-run later to finish the rest.
+    console.warn(`Unsplash returned ${response.status} (rate limit?). Stopping; re-run later.`);
+    break;
+  }
+  const search = await response.json();
   const photo = search.results?.find((p: { id: string }) => !used.has(p.id));
   if (!photo) {
     console.warn(`- no photo for ${product.name}`);
