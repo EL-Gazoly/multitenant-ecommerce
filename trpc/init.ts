@@ -32,7 +32,7 @@ export const baseProcedure = t.procedure.use(async ({ next }) => {
 export const protectedProcedure = baseProcedure.use(async ({ next, ctx }) => {
   const headers = await getHeaders();
   const session = await ctx.db.auth({ headers });
-  if (!session) {
+  if (!session.user) {
     throw new TRPCError({ code: "UNAUTHORIZED", message: "Unauthorized" });
   }
   return next({
