@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { caller } from "@/trpc/server";
 import { ProductView, ProductViewSkeleton } from "@/modules/library/ui/view/product-view";
 import { getQueryClient, trpc } from "@/trpc/server";
 import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
@@ -11,6 +13,8 @@ interface ProductPageProps {
   }>;
 }
 const LibraryPage = async ({ params }: ProductPageProps) => {
+  const session = await caller.auth.session();
+  if (!session?.user) redirect("/sign-in");
   const { productId } = await params;
   const queryClient = getQueryClient();
   void queryClient.prefetchQuery(
