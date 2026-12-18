@@ -31,14 +31,17 @@ export const ProductCard = ({
     router.push(generateTenantUrl(tenantSlug));
   };
   return (
-    <Link href={`${generateTenantUrl(tenantSlug)}/products/${id}`}>
-      <div className=" border rounded-md bg-white overflow-hidden h-full flex flex-col hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-shadow">
-        <div className=" relative aspect-square">
+    <Link
+      href={`${generateTenantUrl(tenantSlug)}/products/${id}`}
+      className="group block h-full"
+    >
+      <div className="border rounded-md bg-white overflow-hidden h-full flex flex-col shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] group-active:translate-x-0.5 group-active:translate-y-0.5 group-active:shadow-none">
+        <div className="relative aspect-square overflow-hidden">
           <Image
             src={imageUrl || "/placeholder.png"}
             alt={name}
             fill
-            className=" object-cover"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
         <div className="p-4 border-y flex flex-col gap-3 flex-1">
@@ -59,14 +62,14 @@ export const ProductCard = ({
             <div className="flex items-center gap-1">
               <StarIcon className=" size-3.5 fill-black" />
               <p className=" text-sm font-medium">
-                {reviewRating} ({reviewCount})
+                {Number(reviewRating.toFixed(1))} ({reviewCount})
               </p>
             </div>
           )}
         </div>
         <div className="p-4">
-          <div className="relative px-2 py-1 border bg-pink-400 w-fit">
-            <p className=" text-sm font-medium">{formatCurrency(price)}</p>
+          <div className="relative px-2.5 py-1 border border-black bg-pink-400 w-fit shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] -rotate-2 transition-transform group-hover:rotate-0">
+            <p className="text-sm font-semibold">{formatCurrency(price)}</p>
           </div>
         </div>
       </div>
@@ -76,6 +79,6 @@ export const ProductCard = ({
 
 export const ProductCardSkeleton = () => {
   return (
-    <div className=" w-full aspect-3/4 bg-neutral-200 rounded-lg animate-pulse" />
+    <div className="w-full aspect-3/4 bg-neutral-200 rounded-md border border-black/20 shadow-[3px_3px_0px_0px_rgba(0,0,0,0.15)] animate-pulse" />
   );
 };

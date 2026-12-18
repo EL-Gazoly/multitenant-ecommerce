@@ -4,6 +4,8 @@ import { dehydrate, HydrationBoundary } from "@tanstack/react-query";
 import { loadProductFilter } from "@/modules/products/hooks/search-params";
 import { ProductListView } from "@/modules/products/ui/views/product-list-view";
 import { DEFAULT_LIMIT } from "@/app/constants";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 export const dynamic = 'force-dynamic'
 interface CategoryPageProps {
   searchParams: Promise<SearchParams>;
@@ -25,6 +27,27 @@ export default async function CategoryPage({
   );
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
+      <section className="px-4 lg:px-12 pt-8">
+        <div className="border border-black rounded-md bg-pink-400 px-6 py-8 lg:px-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <h1 className="text-3xl lg:text-5xl font-bold">
+              Digital goods, straight from the people who make them.
+            </h1>
+            <p className="text-lg">
+              Browse templates, guides and tools from independent creators, or
+              open your own store in minutes.
+            </p>
+          </div>
+          <Button
+            asChild
+            size="lg"
+            variant="elevated"
+            className="shrink-0 w-fit shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none"
+          >
+            <Link href="/sign-up">Start selling</Link>
+          </Button>
+        </div>
+      </section>
       <ProductListView />
     </HydrationBoundary>
   );

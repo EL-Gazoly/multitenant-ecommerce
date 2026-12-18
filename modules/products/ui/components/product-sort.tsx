@@ -9,9 +9,10 @@ export const ProductSort = () => {
       <Button
         size={"sm"}
         className={cn(
-          "rounded-full bg-white hover:bg-white",
-          filters.sort !== "curated" &&
-            "bg-transparent border-transparent hover:bg-transparent hover:border-border"
+          "rounded-full transition-colors",
+          filters.sort === "curated"
+            ? "bg-black text-white hover:bg-black"
+            : "bg-transparent border-transparent hover:bg-pink-200 hover:border-black"
         )}
         variant={"secondary"}
         onClick={() => setFilters({ ...filters, sort: "curated" })}
@@ -21,9 +22,10 @@ export const ProductSort = () => {
       <Button
         size={"sm"}
         className={cn(
-          "rounded-full bg-white hover:bg-white",
-          filters.sort !== "trending" &&
-            "bg-transparent border-transparent hover:bg-transparent hover:border-border"
+          "rounded-full transition-colors",
+          filters.sort === "trending"
+            ? "bg-black text-white hover:bg-black"
+            : "bg-transparent border-transparent hover:bg-pink-200 hover:border-black"
         )}
         variant={"secondary"}
         onClick={() => setFilters({ ...filters, sort: "trending" })}
@@ -33,9 +35,10 @@ export const ProductSort = () => {
       <Button
         size={"sm"}
         className={cn(
-          "rounded-full bg-white hover:bg-white",
-          filters.sort !== "hot_and_new" &&
-            "bg-transparent border-transparent hover:bg-transparent hover:border-border"
+          "rounded-full transition-colors",
+          filters.sort === "hot_and_new"
+            ? "bg-black text-white hover:bg-black"
+            : "bg-transparent border-transparent hover:bg-pink-200 hover:border-black"
         )}
         variant={"secondary"}
         onClick={() => setFilters({ ...filters, sort: "hot_and_new" })}

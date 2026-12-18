@@ -123,3 +123,22 @@
     @apply bg-background text-foreground;
   }
 }
+
+
+/* Retro polish: pink selection, hard-edged keyboard focus, calmer motion */
+::selection {
+  background: #f472b6;
+  color: #000;
+}
+:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

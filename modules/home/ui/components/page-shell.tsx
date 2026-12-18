@@ -24,7 +24,7 @@ export const Card = ({
   title: string;
   children: React.ReactNode;
 }) => (
-  <div className="border rounded-md bg-white p-6 flex flex-col gap-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+  <div className="border rounded-md bg-white p-6 flex flex-col gap-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
     <h2 className="text-xl font-medium">{title}</h2>
     <div className="text-muted-foreground">{children}</div>
   </div>

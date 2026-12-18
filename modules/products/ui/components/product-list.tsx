@@ -45,9 +45,12 @@ export const ProductList = ({
   );
   if (products?.pages.flatMap((page) => page.docs).length === 0) {
     return (
-      <div className=" border border-black border-dashed flex items-center justify-center p-8 flex-col gap-y-4 bg-white w-full rounded-lg">
-        <InboxIcon className=" " />
-        <p className=" text-base font-medium">No products found</p>
+      <div className="border border-black border-dashed flex items-center justify-center p-10 flex-col gap-y-3 bg-white w-full rounded-lg shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <InboxIcon className="size-8" />
+        <p className="text-lg font-medium">No products found</p>
+        <p className="text-muted-foreground text-sm text-center">
+          Try a different search or clear a filter.
+        </p>
       </div>
     );
   }

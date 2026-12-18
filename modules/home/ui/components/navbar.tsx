@@ -60,7 +60,7 @@ export const Navbar = () => {
   const trpc = useTRPC();
   const session = useQuery(trpc.auth.session.queryOptions());
   return (
-    <nav className=" h-20 px-4 lg:px-0 flex border-b justify-between  bg-white font-medium">
+    <nav className="sticky top-0 z-40 h-20 px-4 lg:px-0 flex border-b justify-between bg-white font-medium">
       <Link href={"/"} className="pl-6 flex items-center">
         <span className={cn(" text-5xl font-bold", poppins.className)}>
           funroad
