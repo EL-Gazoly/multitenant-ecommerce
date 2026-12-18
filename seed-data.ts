@@ -38,7 +38,7 @@ export const stores: DemoStore[] = [
       { name: "TypeScript Cheatsheet Pack", price: 9, category: "programming-languages", tags: ["coding", "guides"], blurb: "Printable cheatsheets for everyday TypeScript.", photo: "programming code screen" },
       { name: "Tailwind Snippets Library", price: 15, category: "web-development", tags: ["coding", "templates"], blurb: "300 copy-paste Tailwind CSS snippets.", photo: "web design layout" },
       { name: "Git Workflow Handbook", price: 12, category: "devops", tags: ["coding", "guides"], blurb: "Branching, reviews and release flows that teams actually follow.", photo: "terminal command line" },
-      { name: "REST API Design Guide", price: 19, category: "web-development", tags: ["coding", "guides"], blurb: "Naming, errors, pagination and versioning, with examples.", photo: "server data center" },
+      { name: "REST API Design Guide", price: 19, category: "web-development", tags: ["coding", "guides"], blurb: "Naming, errors, pagination and versioning, with examples.", photo: "network cables" },
       { name: "Docker for Beginners", price: 17, category: "devops", tags: ["coding", "guides"], blurb: "From first container to a working compose setup in a weekend.", photo: "shipping containers" },
       { name: "React Patterns Cookbook", price: 29, category: "web-development", tags: ["coding", "guides"], blurb: "40 patterns for state, data fetching and forms.", photo: "developer monitor code" },
       { name: "Mobile App Launch Checklist", price: 7, category: "mobile-development", tags: ["coding", "templates"], blurb: "Everything to check before you submit to the stores.", photo: "smartphone app" },
